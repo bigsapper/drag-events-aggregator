@@ -62,11 +62,11 @@ def sample_events(sample_extracted):
 
 # ── Claude API mocks ──────────────────────────────────────────────────────────
 
-def _make_tool_response(event_data: dict) -> MagicMock:
+def _make_tool_response(tool_input: dict, tool_name: str = "store_event") -> MagicMock:
     block = MagicMock()
     block.type = "tool_use"
-    block.name = "store_event"
-    block.input = event_data
+    block.name = tool_name
+    block.input = tool_input
     response = MagicMock()
     response.content = [block]
     return response
@@ -76,7 +76,7 @@ def _make_tool_response(event_data: dict) -> MagicMock:
 def mock_vision_client(sample_extracted):
     """Patch the Anthropic client used by extraction.image with a canned vision response."""
     client = MagicMock()
-    client.messages.create.return_value = _make_tool_response(sample_extracted)
+    client.messages.create.return_value = _make_tool_response({"events": [sample_extracted]}, "store_events")
     with patch("drag_events.extraction.image.get_anthropic_client", return_value=client):
         yield client.messages.create
 

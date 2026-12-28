@@ -19,7 +19,7 @@ from ..events.dedup import (
 )
 from ..events.filters import is_in_scope_event, is_past_event
 from ..event_validation.cli import validate_events_payload
-from ..extraction.image import extract_event
+from ..extraction.image import extract_events
 
 LOGGER = get_logger(__name__)
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".gif"}
@@ -73,20 +73,38 @@ def _build_flyer_entry(path: Path, phash: str, processed_at: str) -> dict:
     }
 
 
-def _extract_and_filter_event(image_path: str) -> tuple[dict | None, tuple[str, dict] | None]:
-    LOGGER.info("  Calling Claude vision API...")
-    extracted = extract_event(image_path)
-    extracted = _normalize_contact_website(extracted)
-
+def _should_skip_event(extracted: dict) -> bool:
     if not is_in_scope_event(extracted):
         LOGGER.info("  Out-of-scope event detected, skipping.")
-        return None, ("skipped", extracted)
+        return True
 
     if is_past_event(extracted):
         LOGGER.info("  Past event detected, skipping.")
-        return None, ("skipped", extracted)
+        return True
 
-    return extracted, None
+    return False
+
+
+def _keep_fuller_listing(existing: dict, extracted: dict) -> dict:
+    """Keep the existing headline details when a schedule lists only some of an event's days.
+
+    Season schedules often abbreviate an event that has its own, more detailed flyer.
+    """
+    def date_range(event: dict) -> tuple[str, str]:
+        dates = event["dates"]
+        return dates["start"], dates.get("end") or dates["start"]
+
+    old_start, old_end = date_range(existing)
+    new_start, new_end = date_range(extracted)
+    if (new_start, new_end) == (old_start, old_end) or new_start < old_start or new_end > old_end:
+        return extracted
+
+    kept = {
+        field: existing[field]
+        for field in ("title", "event_type", "series", "dates", "notes")
+        if existing.get(field)
+    }
+    return {**extracted, **kept}
 
 
 def _merge_existing_event(events: list[dict], same_event: dict, extracted: dict, flyer_entry: dict, processed_at: str) -> dict:
@@ -112,8 +130,12 @@ def _build_new_event(extracted: dict, flyer_entry: dict, processed_at: str) -> d
     }
 
 
-def process_flyer(image_path: str, events: list[dict]) -> tuple[str, dict]:
-    """Process one flyer. Returns (outcome, event)."""
+def process_flyer(image_path: str, events: list[dict]) -> list[tuple[str, dict]]:
+    """Process one flyer. Returns an (outcome, event) pair for each event on it.
+
+    All-or-nothing: if any event fails, `events` is left untouched. A partial save would
+    store the flyer's hash, so a retry would skip it as a duplicate and lose the rest.
+    """
     path = Path(image_path)
     LOGGER.info("  Computing image hash...")
     phash = compute_phash(image_path)
@@ -121,23 +143,40 @@ def process_flyer(image_path: str, events: list[dict]) -> tuple[str, dict]:
     existing = is_duplicate_image(phash, events)
     if existing:
         LOGGER.info(f"  Duplicate image detected (matches event: {existing.get('title', existing['id'])}), skipping API call.")
-        return "duplicate", existing
+        return [("duplicate", existing)]
 
-    extracted, filtered = _extract_and_filter_event(image_path)
-    if filtered is not None:
-        return filtered
+    LOGGER.info("  Calling Claude vision API...")
+    extracted_events = extract_events(image_path)
+    LOGGER.info(f"  Found {len(extracted_events)} event(s) on flyer.")
 
     processed_at = datetime.now(timezone.utc).isoformat()
-    flyer_entry = _build_flyer_entry(path, phash, processed_at)
+    updated_events = list(events)
+    # Events on the same flyer are distinct, so each may only match a different existing record.
+    merge_candidates = list(events)
+    results = []
 
-    same_event = find_same_event(extracted, events)
-    if same_event:
-        merged = _merge_existing_event(events, same_event, extracted, flyer_entry, processed_at)
-        return "merged", merged
+    for extracted in extracted_events:
+        extracted = _normalize_contact_website(extracted)
+        if _should_skip_event(extracted):
+            results.append(("skipped", extracted))
+            continue
 
-    new_event = _build_new_event(extracted, flyer_entry, processed_at)
-    events.append(new_event)
-    return "new", new_event
+        flyer_entry = _build_flyer_entry(path, phash, processed_at)
+        same_event = find_same_event(extracted, merge_candidates)
+        if same_event:
+            merge_candidates.remove(same_event)
+            if len(extracted_events) > 1:
+                extracted = _keep_fuller_listing(same_event, extracted)
+            merged = _merge_existing_event(updated_events, same_event, extracted, flyer_entry, processed_at)
+            results.append(("merged", merged))
+        else:
+            new_event = _build_new_event(extracted, flyer_entry, processed_at)
+            updated_events.append(new_event)
+            results.append(("new", new_event))
+
+    validate_events_payload([event for outcome, event in results if outcome != "skipped"])
+    events[:] = updated_events
+    return results
 
 
 def run_pipeline(paths: list[str]) -> dict[str, int]:
@@ -153,13 +192,13 @@ def run_pipeline(paths: list[str]) -> dict[str, int]:
     for image_path in images:
         LOGGER.info(f"Processing: {image_path.name}")
         try:
-            outcome, event = process_flyer(str(image_path), events)
-            counts[outcome] += 1
-            label = OUTCOME_LABELS[outcome]
-            title = event.get("title", event.get("id", "?"))
-            date_start = event.get("dates", {}).get("start", "?")
-            track = event.get("track", {}).get("name", "?")
-            LOGGER.info(f"  [{label}] {title} - {track} - {date_start}")
+            for outcome, event in process_flyer(str(image_path), events):
+                counts[outcome] += 1
+                label = OUTCOME_LABELS[outcome]
+                title = event.get("title", event.get("id", "?"))
+                date_start = event.get("dates", {}).get("start", "?")
+                track = event.get("track", {}).get("name", "?")
+                LOGGER.info(f"  [{label}] {title} - {track} - {date_start}")
             if "test-flyers" not in image_path.parts:
                 image_path.unlink()
         except Exception as exc:

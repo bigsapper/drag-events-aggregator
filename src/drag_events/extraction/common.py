@@ -6,9 +6,10 @@ from datetime import date, timedelta
 from ..core.retry_utils import execute_with_retries
 from ..core.secrets import get_anthropic_client
 from ..event_validation.cli import validate_payload_against_schema
-from .schema import EVENT_INPUT_SCHEMA
+from .schema import EVENT_INPUT_SCHEMA, EVENTS_INPUT_SCHEMA
 
 TOOL_NAME = "store_event"
+MULTI_EVENT_TOOL_NAME = "store_events"
 CLAUDE_MAX_ATTEMPTS = 3
 CLAUDE_RETRY_BASE_DELAY_SECONDS = 1.0
 YEARLESS_DATE_MAX_AGE = timedelta(days=183)
@@ -22,6 +23,14 @@ def build_store_event_tool(description: str) -> dict:
         "name": TOOL_NAME,
         "description": description,
         "input_schema": EVENT_INPUT_SCHEMA,
+    }
+
+
+def build_store_events_tool(description: str) -> dict:
+    return {
+        "name": MULTI_EVENT_TOOL_NAME,
+        "description": description,
+        "input_schema": EVENTS_INPUT_SCHEMA,
     }
 
 
@@ -44,7 +53,7 @@ def build_date_inference_instruction(subject_noun: str, today: date | None = Non
     return instruction
 
 
-def request_structured_event(
+def request_tool_input(
     *,
     model: str,
     max_tokens: int,
@@ -54,11 +63,13 @@ def request_structured_event(
     messages: list[dict],
     system: str | None = None,
 ) -> dict:
+    """Force Claude to call the given tool and return its schema-validated input."""
+    tool_name = tool["name"]
     request_kwargs = {
         "model": model,
         "max_tokens": max_tokens,
         "tools": [tool],
-        "tool_choice": {"type": "tool", "name": TOOL_NAME},
+        "tool_choice": {"type": "tool", "name": tool_name},
         "messages": messages,
     }
     if system is not None:
@@ -72,10 +83,14 @@ def request_structured_event(
         sleep=sleep,
     )
 
+    # A truncated response can hold a valid-looking but incomplete tool call.
+    if response.stop_reason == "max_tokens":
+        raise ValueError(f"Claude response for {tool_name} was cut off at {max_tokens} tokens")
+
     for block in response.content:
-        if block.type == "tool_use" and block.name == TOOL_NAME:
-            validate_payload_against_schema(block.input, EVENT_INPUT_SCHEMA)
+        if block.type == "tool_use" and block.name == tool_name:
+            validate_payload_against_schema(block.input, tool["input_schema"])
             return block.input
 
-    raise ValueError(f"Claude did not call {TOOL_NAME}")
+    raise ValueError(f"Claude did not call {tool_name}")
 

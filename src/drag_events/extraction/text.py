@@ -7,7 +7,7 @@ from .common import (
     TEXT_MODEL,
     build_date_inference_instruction,
     build_store_event_tool,
-    request_structured_event,
+    request_tool_input,
 )
 
 TOOL = build_store_event_tool("Store structured drag racing event data parsed from a text listing.")
@@ -22,7 +22,7 @@ def extract_from_text(listing: dict) -> dict:
     text = "\n".join(f"{k}: {v}" for k, v in listing.items() if v and k != "source")
 
     try:
-        return request_structured_event(
+        return request_tool_input(
             model=TEXT_MODEL,
             max_tokens=512,
             tool=TOOL,

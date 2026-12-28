@@ -162,9 +162,9 @@ def process_downloaded_flyers(
     for path in downloaded:
         logger.info(f"\nProcessing: {path.name}")
         try:
-            outcome, event = process_flyer(str(path), events)
-            counts[outcome] += 1
-            log_flyer_processing_outcome(outcome, event, logger=logger)
+            for outcome, event in process_flyer(str(path), events):
+                counts[outcome] += 1
+                log_flyer_processing_outcome(outcome, event, logger=logger)
             delete_processed_flyer(path)
         except Exception as exc:
             logger.error(f"  [ERROR] {exc}")

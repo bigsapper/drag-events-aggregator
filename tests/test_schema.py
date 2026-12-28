@@ -3,7 +3,7 @@
 from drag_events.extraction import image as extract
 from drag_events.extraction import schema
 from drag_events.extraction import text as extract_text
-from drag_events.extraction.schema import EVENT_INPUT_SCHEMA
+from drag_events.extraction.schema import EVENT_INPUT_SCHEMA, EVENTS_INPUT_SCHEMA
 
 
 def test_required_fields():
@@ -31,8 +31,9 @@ def test_confidence_bounds():
 
 
 def test_extract_tool_uses_shared_schema():
-    """Regression: extract.py must reference schema.EVENT_INPUT_SCHEMA, not a copy."""
-    assert extract.TOOL["input_schema"] is EVENT_INPUT_SCHEMA
+    """Regression: extract.py must reference the shared schemas, not copies."""
+    assert extract.TOOL["input_schema"] is EVENTS_INPUT_SCHEMA
+    assert EVENTS_INPUT_SCHEMA["properties"]["events"]["items"] is EVENT_INPUT_SCHEMA
 
 
 def test_extract_text_tool_uses_shared_schema():

@@ -1,4 +1,4 @@
-"""Shared JSON schema for the store_event Claude tool."""
+"""Shared JSON schemas for the Claude event extraction tools."""
 
 EVENT_INPUT_SCHEMA = {
     "type": "object",
@@ -78,4 +78,16 @@ EVENT_INPUT_SCHEMA = {
         }
     },
     "required": ["title", "event_type", "track", "dates", "confidence"]
+}
+
+EVENTS_INPUT_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "events": {
+            "type": "array",
+            "items": EVENT_INPUT_SCHEMA,
+            "description": "Every distinct event on the flyer, one entry per event",
+        }
+    },
+    "required": ["events"],
 }

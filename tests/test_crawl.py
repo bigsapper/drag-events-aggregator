@@ -1092,7 +1092,7 @@ def test_run_extraction_noop_on_empty_input(tmp_events_file):
 def test_run_extraction_image_new_event(tmp_path, tmp_events_file, sample_extracted):
     img = make_1x1_png(tmp_path / "flyer.jpg")
     with patch("drag_events.crawl.cli.flyer_processing.load_events", return_value=[]), \
-         patch("drag_events.crawl.cli.flyer_processing.process_flyer", return_value=("new", sample_extracted)), \
+         patch("drag_events.crawl.cli.flyer_processing.process_flyer", return_value=[("new", sample_extracted)]), \
          patch("drag_events.crawl.cli.flyer_processing.save_events") as mock_save:
         crawl.run_extraction([img], [])
     mock_save.assert_called_once()

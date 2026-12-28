@@ -91,7 +91,7 @@ def test_process_flyer_duplicate(tmp_path, sample_events):
     img = make_1x1_png(tmp_path / "flyer.jpg")
     with patch("drag_events.flyer_processing.pipeline.compute_phash", return_value="aabbccdd00112233"), \
          patch("drag_events.flyer_processing.pipeline.is_duplicate_image", return_value=sample_events[0]):
-        outcome, event = flyer_processing.process_flyer(str(img), sample_events)
+        [(outcome, event)] = flyer_processing.process_flyer(str(img), sample_events)
     assert outcome == "duplicate"
     assert event["id"] == SAMPLE_EVENT_ID
 
@@ -109,7 +109,7 @@ def test_process_flyer_new_event(tmp_path, sample_events, mock_vision_client, sa
     with patch("drag_events.flyer_processing.pipeline.compute_phash", return_value="00000000ffffffff"), \
          patch("drag_events.flyer_processing.pipeline.is_duplicate_image", return_value=None), \
          patch("drag_events.flyer_processing.pipeline.find_same_event", return_value=None):
-        outcome, event = flyer_processing.process_flyer(str(img), sample_events)
+        [(outcome, event)] = flyer_processing.process_flyer(str(img), sample_events)
     assert outcome == "new"
     assert "id" in event
     assert event["title"] == sample_extracted["title"]
@@ -121,7 +121,7 @@ def test_process_flyer_new_event_has_flyer_entry(tmp_path, sample_events, mock_v
     with patch("drag_events.flyer_processing.pipeline.compute_phash", return_value="00000000ffffffff"), \
          patch("drag_events.flyer_processing.pipeline.is_duplicate_image", return_value=None), \
          patch("drag_events.flyer_processing.pipeline.find_same_event", return_value=None):
-        _, event = flyer_processing.process_flyer(str(img), sample_events)
+        [(_, event)] = flyer_processing.process_flyer(str(img), sample_events)
     assert len(event["flyers"]) == 1
     assert event["flyers"][0]["file"] == img.name
 
@@ -144,9 +144,9 @@ def test_process_flyer_normalizes_contact_website(tmp_path, sample_events):
     }
     with patch("drag_events.flyer_processing.pipeline.compute_phash", return_value="00000000ffffffff"), \
          patch("drag_events.flyer_processing.pipeline.is_duplicate_image", return_value=None), \
-         patch("drag_events.flyer_processing.pipeline.extract_event", return_value=extracted), \
+         patch("drag_events.flyer_processing.pipeline.extract_events", return_value=[extracted]), \
          patch("drag_events.flyer_processing.pipeline.find_same_event", return_value=None):
-        _, event = flyer_processing.process_flyer(str(img), sample_events)
+        [(_, event)] = flyer_processing.process_flyer(str(img), sample_events)
     assert event["contact"]["website"] == "https://streetcartakeover.com"
 
 
@@ -155,7 +155,7 @@ def test_process_flyer_merged(tmp_path, sample_events, mock_vision_client, sampl
     with patch("drag_events.flyer_processing.pipeline.compute_phash", return_value="00000000ffffffff"), \
          patch("drag_events.flyer_processing.pipeline.is_duplicate_image", return_value=None), \
          patch("drag_events.flyer_processing.pipeline.find_same_event", return_value=sample_events[0]):
-        outcome, event = flyer_processing.process_flyer(str(img), sample_events)
+        [(outcome, event)] = flyer_processing.process_flyer(str(img), sample_events)
     assert outcome == "merged"
     assert len(sample_events[0]["flyers"]) == 2
 
@@ -164,8 +164,8 @@ def test_process_flyer_skips_out_of_scope_event(tmp_path, sample_events, mock_vi
     img = make_1x1_png(tmp_path / "flyer.jpg")
     with patch("drag_events.flyer_processing.pipeline.compute_phash", return_value="00000000ffffffff"), \
          patch("drag_events.flyer_processing.pipeline.is_duplicate_image", return_value=None), \
-         patch("drag_events.flyer_processing.pipeline.extract_event", return_value={"title": "2026 TMCCC Banquet", "track": {}, "dates": {"start": "2026-12-05"}}):
-        outcome, event = flyer_processing.process_flyer(str(img), sample_events)
+         patch("drag_events.flyer_processing.pipeline.extract_events", return_value=[{"title": "2026 TMCCC Banquet", "track": {}, "dates": {"start": "2026-12-05"}}]):
+        [(outcome, event)] = flyer_processing.process_flyer(str(img), sample_events)
     assert outcome == "skipped"
     assert event["title"] == "2026 TMCCC Banquet"
     assert len(sample_events) == 1
@@ -175,11 +175,64 @@ def test_process_flyer_skips_past_event(tmp_path, sample_events, mock_vision_cli
     img = make_1x1_png(tmp_path / "flyer.jpg")
     with patch("drag_events.flyer_processing.pipeline.compute_phash", return_value="00000000ffffffff"), \
          patch("drag_events.flyer_processing.pipeline.is_duplicate_image", return_value=None), \
-         patch("drag_events.flyer_processing.pipeline.extract_event", return_value={"title": "Old Flyer", "track": {}, "dates": {"start": "2025-01-01"}}):
-        outcome, event = flyer_processing.process_flyer(str(img), sample_events)
+         patch("drag_events.flyer_processing.pipeline.extract_events", return_value=[{"title": "Old Flyer", "track": {}, "dates": {"start": "2025-01-01"}}]):
+        [(outcome, event)] = flyer_processing.process_flyer(str(img), sample_events)
     assert outcome == "skipped"
     assert event["title"] == "Old Flyer"
     assert len(sample_events) == 1
+
+
+def _process_extracted(tmp_path, events, extracted_events):
+    img = make_1x1_png(tmp_path / "schedule.jpg")
+    with patch("drag_events.flyer_processing.pipeline.compute_phash", return_value="00000000ffffffff"), \
+         patch("drag_events.flyer_processing.pipeline.is_duplicate_image", return_value=None), \
+         patch("drag_events.flyer_processing.pipeline.extract_events", return_value=extracted_events):
+        return flyer_processing.process_flyer(str(img), events)
+
+
+def test_process_flyer_stores_every_event(tmp_path, sample_events, sample_extracted):
+    june = {**sample_extracted, "dates": {"start": "2026-06-12", "end": "2026-06-13"}}
+    past = {**sample_extracted, "dates": {"start": "2025-06-12", "end": None}}
+    results = _process_extracted(tmp_path, sample_events, [sample_extracted, june, past])
+    assert [outcome for outcome, _ in results] == ["merged", "new", "skipped"]
+    assert [e["dates"]["start"] for e in sample_events] == ["2026-05-10", "2026-06-12"]
+    assert all(e["flyers"][-1]["file"] == "schedule.jpg" for e in sample_events)
+
+
+def test_process_flyer_schedule_does_not_shorten_existing_event(tmp_path, sample_events, sample_extracted):
+    sample_events[0]["dates"] = {"start": "2026-05-08", "end": "2026-05-10"}
+    partial = {**sample_extracted, "title": "Spring Bracket Classic Non Points", "dates": {"start": "2026-05-09", "end": "2026-05-10"}}
+    other = {**sample_extracted, "dates": {"start": "2026-06-12", "end": None}}
+    results = _process_extracted(tmp_path, sample_events, [partial, other])
+    assert [outcome for outcome, _ in results] == ["merged", "new"]
+    assert sample_events[0]["title"] == "Spring Bracket Classic"
+    assert sample_events[0]["dates"] == {"start": "2026-05-08", "end": "2026-05-10"}
+    assert len(sample_events[0]["flyers"]) == 2
+
+
+def test_process_flyer_schedule_can_reschedule_existing_event(tmp_path, sample_events, sample_extracted):
+    moved = {**sample_extracted, "dates": {"start": "2026-05-10", "end": "2026-05-11"}}
+    other = {**sample_extracted, "dates": {"start": "2026-06-12", "end": None}}
+    _process_extracted(tmp_path, sample_events, [moved, other])
+    assert sample_events[0]["dates"] == {"start": "2026-05-10", "end": "2026-05-11"}
+
+
+def test_process_flyer_does_not_merge_events_from_same_flyer(tmp_path, sample_extracted):
+    events = []
+    main_event = {**sample_extracted, "title": "Fall Showdown"}
+    side_event = {**sample_extracted, "title": "Fall Showdown Jr Race"}
+    results = _process_extracted(tmp_path, events, [main_event, side_event])
+    assert [outcome for outcome, _ in results] == ["new", "new"]
+    assert len(events) == 2
+
+
+def test_process_flyer_saves_nothing_if_any_event_is_invalid(tmp_path, sample_events, sample_extracted):
+    before = json.loads(json.dumps(sample_events))
+    good = {**sample_extracted, "dates": {"start": "2026-06-12", "end": None}}
+    bad = {**sample_extracted, "dates": {"start": "2026-07-99", "end": None}}
+    with pytest.raises(ValueError, match="date"):
+        _process_extracted(tmp_path, sample_events, [sample_extracted, good, bad])
+    assert sample_events == before
 
 
 # ── main() ────────────────────────────────────────────────────────────────────

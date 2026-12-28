@@ -75,6 +75,8 @@ PYTHONPATH=src python -m drag_events.flyer_processing path/to/flyers/
 PYTHONPATH=src python -m drag_events.flyer_processing flyer1.jpg flyer2.png
 ```
 
+A flyer can list one event or many, such as a season schedule. Every event on it is stored. If any event on a flyer fails validation, none of that flyer's events are saved and the image is kept for another attempt.
+
 ## Reset Workflow
 
 ```bash
