@@ -1,7 +1,7 @@
 """Shared Claude extraction helpers for image and text event parsing."""
 
 import time
-from datetime import date
+from datetime import date, timedelta
 
 from ..core.retry_utils import execute_with_retries
 from ..core.secrets import get_anthropic_client
@@ -11,6 +11,7 @@ from .schema import EVENT_INPUT_SCHEMA
 TOOL_NAME = "store_event"
 CLAUDE_MAX_ATTEMPTS = 3
 CLAUDE_RETRY_BASE_DELAY_SECONDS = 1.0
+YEARLESS_DATE_MAX_AGE = timedelta(days=183)
 
 VISION_MODEL = "claude-sonnet-4-6"
 TEXT_MODEL = "claude-haiku-4-5-20251001"
@@ -26,10 +27,21 @@ def build_store_event_tool(description: str) -> dict:
 
 def build_date_inference_instruction(subject_noun: str, today: date | None = None) -> str:
     current_date = today or date.today()
-    return (
+    year = current_date.year
+    instruction = (
         f"Today's date is {current_date.isoformat()}. "
-        f"If {subject_noun} omits the year, default to {current_date.year} unless {subject_noun} clearly indicates a different year."
+        f"If {subject_noun} omits the year, default to {year} unless {subject_noun} clearly indicates a different year."
     )
+
+    # Late in the year, a yearless "January 15" means next January. Recent dates stay
+    # in the current year so stale flyers are still filtered out as past events.
+    cutoff = current_date - YEARLESS_DATE_MAX_AGE
+    if cutoff.year == year:
+        instruction += (
+            f" Exception: if the year is omitted and the start date would fall before {cutoff.isoformat()}, "
+            f"use {year + 1} instead."
+        )
+    return instruction
 
 
 def request_structured_event(

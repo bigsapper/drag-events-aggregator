@@ -1,4 +1,5 @@
 import json
+from datetime import date
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
@@ -7,6 +8,21 @@ import pytest
 PROJECT_DIR = Path(__file__).parent.parent
 TEST_FLYERS_DIR = PROJECT_DIR / "tests" / "test-flyers"
 SAMPLE_EVENT_ID = "11111111-1111-4111-8111-111111111111"
+
+
+# ── Fixed clock ───────────────────────────────────────────────────────────────
+
+class FixedDate(date):
+    @classmethod
+    def today(cls):
+        return cls(2026, 4, 6)
+
+
+@pytest.fixture(autouse=True)
+def fixed_filter_date(monkeypatch):
+    """Pin the past-event filter's clock so fixture dates never expire."""
+    from drag_events.events import filters
+    monkeypatch.setattr(filters, "date", FixedDate)
 
 
 # ── Shared event data ─────────────────────────────────────────────────────────

@@ -50,6 +50,13 @@ def test_date_inference_instruction_uses_supplied_date():
     text = extract._date_inference_instruction(date(2026, 4, 6))
     assert "Today's date is 2026-04-06." in text
     assert "default to 2026" in text
+    assert "2027" not in text
+
+
+def test_date_inference_instruction_rolls_old_dates_to_next_year_late_in_year():
+    text = extract._date_inference_instruction(date(2026, 12, 28))
+    assert "default to 2026" in text
+    assert "before 2026-06-28, use 2027 instead" in text
 
 
 def test_extract_event_jpeg_media_type(tmp_path, mock_vision_client):
