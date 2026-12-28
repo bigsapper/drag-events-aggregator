@@ -408,3 +408,9 @@ def test_merge_preserves_id(existing, new_flyer):
     new_data = {"track": {"name": "Texas Motorplex"}, "dates": {"start": "2026-05-10"}, "confidence": 0.7}
     merged = merge_events(existing, new_data, new_flyer)
     assert merged["id"] == "11111111-1111-4111-8111-111111111111"
+
+
+def test_wichita_track_names_share_one_id():
+    from drag_events.events.dedup import track_slug
+    assert track_slug("Wichita Raceway Park", "TX") == "wichita-falls-tx"
+    assert track_slug("Wichita Falls Raceway Park", "TX") == "wichita-falls-tx"

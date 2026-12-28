@@ -2817,5 +2817,633 @@
     ],
     "created_at": "2026-12-28T19:22:27.549564+00:00",
     "updated_at": "2026-12-28T19:22:27.549564+00:00"
+  },
+  {
+    "id": "f3a9aa21-cb64-452f-9f21-3d13d9db3842",
+    "title": "TMCCC Race #1 Xtreme Raceway Park",
+    "event_type": "points_race",
+    "track": {
+      "id": "xtreme-tx",
+      "name": "Xtreme Raceway Park",
+      "city": "Ferris",
+      "state": "TX"
+    },
+    "dates": {
+      "start": "2027-03-21"
+    },
+    "times": {
+      "gates_open": "09:00",
+      "registration_opens": null,
+      "race_start": null
+    },
+    "contact": {
+      "phone": "972-544-3724",
+      "email": null,
+      "website": "https://www.xtremeracewaypark.com"
+    },
+    "series": "TMCCC",
+    "classes": [
+      "Stock Muscle",
+      "Street Muscle",
+      "King Muscle",
+      "EV Muscle",
+      "Competition Muscle",
+      "Modified Muscle",
+      "Electronics",
+      "Pro Muscle",
+      "Super Pro Muscle",
+      "CA$H Bracket"
+    ],
+    "fees": {
+      "entry": null,
+      "spectator": null
+    },
+    "confidence": 0.85,
+    "unclear_fields": [
+      "fees"
+    ],
+    "notes": "Event runs 9am-5pm. Track address: 1800 South I-45 Service Rd., Ferris, TX 75125\nhttps://www.xtremeracewaypark.com",
+    "flyers": [
+      {
+        "file": "https://tmccc.org/events",
+        "phash": null,
+        "processed_at": "2026-12-28T19:38:24.594652+00:00"
+      }
+    ],
+    "created_at": "2026-12-28T19:38:24.594652+00:00",
+    "updated_at": "2026-12-28T19:38:24.594652+00:00"
+  },
+  {
+    "id": "7e21d653-2b5b-4cdf-8c2d-121ab71870a3",
+    "title": "TMCCC Race #2 Little River Dragway",
+    "event_type": "points_race",
+    "track": {
+      "id": "little-river-dragway-tx",
+      "name": "Little River Dragway",
+      "city": "Holland",
+      "state": "TX"
+    },
+    "dates": {
+      "start": "2027-04-03"
+    },
+    "times": {
+      "gates_open": "15:00",
+      "registration_opens": null,
+      "race_start": null
+    },
+    "contact": {
+      "phone": "254-982-0119",
+      "website": "https://www.littleriverdragway.com"
+    },
+    "series": "TMCCC",
+    "classes": [
+      "Stock Muscle",
+      "Street Muscle",
+      "King Muscle",
+      "EV Muscle",
+      "Competition Muscle",
+      "Modified Muscle",
+      "Electronics",
+      "Pro Muscle",
+      "Super Pro Muscle",
+      "CA$H Bracket"
+    ],
+    "notes": "4 Points 1st Round. Event runs from 3pm to 12am (midnight).\n4 Points 1st Round\nhttps://www.littleriverdragway.com",
+    "confidence": 0.95,
+    "flyers": [
+      {
+        "file": "https://tmccc.org/events",
+        "phash": null,
+        "processed_at": "2026-12-28T19:38:27.701196+00:00"
+      }
+    ],
+    "created_at": "2026-12-28T19:38:27.701196+00:00",
+    "updated_at": "2026-12-28T19:38:27.701196+00:00"
+  },
+  {
+    "id": "4eabc4d5-dd09-4109-9492-7f5d30b89d05",
+    "title": "TMCCC Race #3 Wichita Raceway Park",
+    "event_type": "points_race",
+    "track": {
+      "id": "wichita-falls-tx",
+      "name": "Wichita Raceway Park",
+      "city": "Iowa Park",
+      "state": "TX"
+    },
+    "dates": {
+      "start": "2027-04-11"
+    },
+    "times": {
+      "gates_open": "08:00",
+      "registration_opens": null,
+      "race_start": null
+    },
+    "classes": [
+      "Stock Muscle",
+      "Street Muscle",
+      "King Muscle",
+      "EV Muscle",
+      "Competition Muscle",
+      "Modified Muscle",
+      "Electronics",
+      "Pro Muscle",
+      "Super Pro Muscle",
+      "CA$H Bracket"
+    ],
+    "series": "TMCCC",
+    "contact": {
+      "phone": "940-613-5359",
+      "website": "https://www.wichitaracewaypark.com"
+    },
+    "notes": "4 points 1st round\nhttps://www.wichitaracewaypark.com",
+    "confidence": 0.95,
+    "flyers": [
+      {
+        "file": "https://tmccc.org/events",
+        "phash": null,
+        "processed_at": "2026-12-28T19:38:30.445183+00:00"
+      }
+    ],
+    "created_at": "2026-12-28T19:38:30.445183+00:00",
+    "updated_at": "2026-12-28T19:38:30.445183+00:00"
+  },
+  {
+    "id": "9515f41b-0ee2-4fb6-890b-a3622dc5d998",
+    "title": "TMCCC Race #4 Xtreme Raceway Park",
+    "event_type": "points_race",
+    "track": {
+      "id": "xtreme-tx",
+      "name": "Xtreme Raceway Park",
+      "city": "Ferris",
+      "state": "TX"
+    },
+    "dates": {
+      "start": "2027-04-25"
+    },
+    "times": {
+      "gates_open": "09:00",
+      "registration_opens": null,
+      "race_start": null
+    },
+    "contact": {
+      "phone": "972-544-3724",
+      "website": "https://www.xtremeracewaypark.com",
+      "email": null
+    },
+    "series": "TMCCC",
+    "classes": [
+      "Stock Muscle",
+      "Street Muscle",
+      "King Muscle",
+      "EV Muscle",
+      "Competition Muscle",
+      "Modified Muscle",
+      "Electronics",
+      "Pro Muscle",
+      "Super Pro Muscle",
+      "CA$H Bracket"
+    ],
+    "confidence": 0.95,
+    "notes": "https://www.xtremeracewaypark.com",
+    "flyers": [
+      {
+        "file": "https://tmccc.org/events",
+        "phash": null,
+        "processed_at": "2026-12-28T19:38:33.181237+00:00"
+      }
+    ],
+    "created_at": "2026-12-28T19:38:33.181237+00:00",
+    "updated_at": "2026-12-28T19:38:33.181237+00:00"
+  },
+  {
+    "id": "7d1a2556-4b8f-4e3d-b7ef-348d547f2f01",
+    "title": "TMCCC Race #5 Thunder Valley Raceway Park",
+    "event_type": "points_race",
+    "track": {
+      "id": "thunder-valley-ok",
+      "name": "Thunder Valley Raceway Park",
+      "city": "Lexington",
+      "state": "OK"
+    },
+    "dates": {
+      "start": "2027-05-16"
+    },
+    "times": {
+      "gates_open": "08:00",
+      "registration_opens": null,
+      "race_start": null
+    },
+    "classes": [
+      "Stock Muscle",
+      "Street Muscle",
+      "King Muscle",
+      "EV Muscle",
+      "Competition Muscle",
+      "Modified Muscle",
+      "Electronics",
+      "Pro Muscle",
+      "Super Pro Muscle",
+      "CA$H Bracket"
+    ],
+    "series": "TMCCC",
+    "contact": {
+      "phone": "405-413-1522",
+      "website": "https://www.thundervalleyracewaypark.com"
+    },
+    "notes": "1/4 Mile track. 4 points awarded for 1st round placement.\n1/4 Mile\n4 points 1st round\nhttps://www.thundervalleyracewaypark.com",
+    "confidence": 0.95,
+    "flyers": [
+      {
+        "file": "https://tmccc.org/events",
+        "phash": null,
+        "processed_at": "2026-12-28T19:38:36.104266+00:00"
+      }
+    ],
+    "created_at": "2026-12-28T19:38:36.104266+00:00",
+    "updated_at": "2026-12-28T19:38:36.104266+00:00"
+  },
+  {
+    "id": "34ee1afd-2f25-4bcb-8a94-b4e05d0e9a0e",
+    "title": "TMCCC Race #6 Xtreme Raceway Park",
+    "event_type": "points_race",
+    "track": {
+      "id": "xtreme-tx",
+      "name": "Xtreme Raceway Park",
+      "city": "Ferris",
+      "state": "TX"
+    },
+    "dates": {
+      "start": "2027-06-13"
+    },
+    "times": {
+      "gates_open": "09:00",
+      "registration_opens": null,
+      "race_start": null
+    },
+    "series": "TMCCC",
+    "classes": [
+      "Stock Muscle",
+      "Street Muscle",
+      "King Muscle",
+      "EV Muscle",
+      "Competition Muscle",
+      "Modified Muscle",
+      "Electronics",
+      "Pro Muscle",
+      "Super Pro Muscle",
+      "CA$H Bracket"
+    ],
+    "contact": {
+      "phone": "972-544-3724",
+      "website": "https://www.xtremeracewaypark.com"
+    },
+    "confidence": 0.95,
+    "notes": "Race is part of TMCCC series. Track address: 1800 S I45 Service road, Ferris TX 75125\nhttps://www.xtremeracewaypark.com",
+    "flyers": [
+      {
+        "file": "https://tmccc.org/events",
+        "phash": null,
+        "processed_at": "2026-12-28T19:38:39.163022+00:00"
+      }
+    ],
+    "created_at": "2026-12-28T19:38:39.163022+00:00",
+    "updated_at": "2026-12-28T19:38:39.163022+00:00"
+  },
+  {
+    "id": "feec4f96-8846-4cbd-9b72-e8e447a22597",
+    "title": "TMCCC Race #7 Texas Motorplex",
+    "event_type": "points_race",
+    "track": {
+      "id": "texas-motorplex-tx",
+      "name": "Texas Motorplex",
+      "city": "Ennis",
+      "state": "TX"
+    },
+    "dates": {
+      "start": "2027-06-19"
+    },
+    "times": {
+      "gates_open": "08:00",
+      "registration_opens": null,
+      "race_start": null
+    },
+    "contact": {
+      "phone": "972-878-2641",
+      "website": "https://www.texasmotorplex.com"
+    },
+    "series": "TMCCC",
+    "classes": [
+      "Stock Muscle",
+      "Street Muscle",
+      "King Muscle",
+      "EV Muscle",
+      "Competition Muscle",
+      "Modified Muscle",
+      "Electronics",
+      "Pro Muscle",
+      "Super Pro Muscle",
+      "CA$H Bracket"
+    ],
+    "confidence": 0.92,
+    "notes": "Event runs 8am-4pm. Located at 7500 W HWY 287, Ennis TX 75119. Part of TMCCC (Texas Muscle Car Club Challenge) series.\nhttps://www.texasmotorplex.com",
+    "flyers": [
+      {
+        "file": "https://tmccc.org/events",
+        "phash": null,
+        "processed_at": "2026-12-28T19:38:42.290008+00:00"
+      }
+    ],
+    "created_at": "2026-12-28T19:38:42.290008+00:00",
+    "updated_at": "2026-12-28T19:38:42.290008+00:00"
+  },
+  {
+    "id": "9c558f0b-e161-4bf2-b5b7-d9ab9f19cd22",
+    "title": "TMCCC Race #8 Wichita Raceway Park",
+    "event_type": "points_race",
+    "track": {
+      "id": "wichita-falls-tx",
+      "name": "Wichita Raceway Park",
+      "city": "Iowa Park",
+      "state": "TX"
+    },
+    "dates": {
+      "start": "2027-06-27"
+    },
+    "times": {
+      "gates_open": "08:00",
+      "registration_opens": null,
+      "race_start": null
+    },
+    "classes": [
+      "Stock Muscle",
+      "Street Muscle",
+      "King Muscle",
+      "EV Muscle",
+      "Competition Muscle",
+      "Modified Muscle",
+      "Electronics",
+      "Pro Muscle",
+      "Super Pro Muscle",
+      "CA$H Bracket"
+    ],
+    "series": "TMCCC",
+    "contact": {
+      "phone": "940-613-5359",
+      "website": "https://www.wichitaracewaypark.com"
+    },
+    "notes": "4 points 1st round\nhttps://www.wichitaracewaypark.com",
+    "confidence": 0.95,
+    "flyers": [
+      {
+        "file": "https://tmccc.org/events",
+        "phash": null,
+        "processed_at": "2026-12-28T19:38:45.033435+00:00"
+      }
+    ],
+    "created_at": "2026-12-28T19:38:45.033435+00:00",
+    "updated_at": "2026-12-28T19:38:45.033435+00:00"
+  },
+  {
+    "id": "e8a937e7-6a29-4db2-a2f1-f80f3ec1b6af",
+    "title": "TMCCC Race #9 Texas Motorplex",
+    "event_type": "points_race",
+    "track": {
+      "id": "texas-motorplex-tx",
+      "name": "Texas Motorplex",
+      "city": "Ennis",
+      "state": "TX"
+    },
+    "dates": {
+      "start": "2027-08-29"
+    },
+    "times": {
+      "gates_open": "08:00",
+      "registration_opens": null,
+      "race_start": null
+    },
+    "classes": [
+      "Stock Muscle",
+      "Street Muscle",
+      "King Muscle",
+      "EV Muscle",
+      "Competition Muscle",
+      "Modified Muscle",
+      "Electronics",
+      "Pro Muscle",
+      "Super Pro Muscle",
+      "CA$H Bracket"
+    ],
+    "series": "TMCCC",
+    "contact": {
+      "phone": "972-878-2641",
+      "email": "support@texasmotorplex.com",
+      "website": "http://www.texasmotorplex.com"
+    },
+    "notes": "Day race. Engine diaper required if running 6.50 or faster.",
+    "confidence": 0.95,
+    "flyers": [
+      {
+        "file": "https://tmccc.org/events",
+        "phash": null,
+        "processed_at": "2026-12-28T19:38:48.096022+00:00"
+      }
+    ],
+    "created_at": "2026-12-28T19:38:48.096022+00:00",
+    "updated_at": "2026-12-28T19:51:26.686562+00:00",
+    "unclear_fields": []
+  },
+  {
+    "id": "16354e83-900e-4a5f-826c-3e64de76e477",
+    "title": "TMCCC Race #10 Concho Valley Dragway",
+    "event_type": "points_race",
+    "track": {
+      "id": "concho-valley-dragway-tx",
+      "name": "Concho Valley Dragway",
+      "city": "San Angelo",
+      "state": "TX"
+    },
+    "dates": {
+      "start": "2027-09-25"
+    },
+    "times": {
+      "gates_open": "15:00",
+      "registration_opens": null,
+      "race_start": null
+    },
+    "classes": [
+      "Stock Muscle",
+      "Street Muscle",
+      "King Muscle",
+      "EV Muscle",
+      "Competition Muscle",
+      "Modified Muscle",
+      "Electronics",
+      "Pro Muscle",
+      "Super Pro Muscle",
+      "CA$H Bracket"
+    ],
+    "series": "TMCCC",
+    "contact": {
+      "phone": "325-610-6346",
+      "email": null,
+      "website": "https://www.facebook.com/p/Concho-Valley-Dragway-61559877147976/"
+    },
+    "confidence": 0.92,
+    "notes": "4 Points 1st round. Event runs 3pm - 11pm on Saturday.\n4 Points 1st round",
+    "flyers": [
+      {
+        "file": "https://tmccc.org/events",
+        "phash": null,
+        "processed_at": "2026-12-28T19:38:51.241148+00:00"
+      }
+    ],
+    "created_at": "2026-12-28T19:38:51.241148+00:00",
+    "updated_at": "2026-12-28T19:38:51.241148+00:00"
+  },
+  {
+    "id": "d49b9eb8-f5dd-43ea-ab5b-587494d18adf",
+    "title": "TMCCC Race #11 Thunder Valley Raceway Park",
+    "event_type": "points_race",
+    "track": {
+      "id": "thunder-valley-ok",
+      "name": "Thunder Valley Raceway Park",
+      "city": "Lexington",
+      "state": "OK"
+    },
+    "dates": {
+      "start": "2027-10-03"
+    },
+    "times": {
+      "gates_open": "08:00",
+      "registration_opens": null,
+      "race_start": null
+    },
+    "classes": [
+      "Stock Muscle",
+      "Street Muscle",
+      "King Muscle",
+      "EV Muscle",
+      "Competition Muscle",
+      "Modified Muscle",
+      "Electronics",
+      "Pro Muscle",
+      "Super Pro Muscle",
+      "CA$H Bracket"
+    ],
+    "series": "TMCCC",
+    "contact": {
+      "phone": "405-413-1522",
+      "website": "https://www.thundervalleyracewaypark.com",
+      "email": null
+    },
+    "fees": {
+      "entry": null,
+      "spectator": null
+    },
+    "notes": "1/4 Mile track. 4 Points 1st Round event. Track address: 10500 48th St., Lexington OK 73051\n1/4 Mile\n4 Points 1st Round\nhttps://www.thundervalleyracewaypark.com",
+    "confidence": 0.95,
+    "flyers": [
+      {
+        "file": "https://tmccc.org/events",
+        "phash": null,
+        "processed_at": "2026-12-28T19:38:54.733300+00:00"
+      }
+    ],
+    "created_at": "2026-12-28T19:38:54.733300+00:00",
+    "updated_at": "2026-12-28T19:38:54.733300+00:00"
+  },
+  {
+    "id": "f62c3c7f-76f8-4eb9-b758-d1302d1701ca",
+    "title": "TMCCC Race #12 Little River Dragway",
+    "event_type": "points_race",
+    "track": {
+      "id": "little-river-dragway-tx",
+      "name": "Little River Dragway",
+      "city": "Holland",
+      "state": "TX"
+    },
+    "dates": {
+      "start": "2027-10-09"
+    },
+    "times": {
+      "gates_open": "15:00",
+      "registration_opens": null,
+      "race_start": null
+    },
+    "contact": {
+      "phone": "254-982-0119",
+      "website": "https://www.littleriverdragway.com"
+    },
+    "series": "TMCCC",
+    "classes": [
+      "Stock Muscle",
+      "Street Muscle",
+      "King Muscle",
+      "EV Muscle",
+      "Competition Muscle",
+      "Modified Muscle",
+      "Electronics",
+      "Pro Muscle",
+      "Super Pro Muscle",
+      "CA$H Bracket"
+    ],
+    "notes": "4 Points 1st Round. Address: 13550 State Hwy 95, Holland TX 76534\n4 Points 1st Round\nhttps://www.littleriverdragway.com",
+    "confidence": 0.95,
+    "flyers": [
+      {
+        "file": "https://tmccc.org/events",
+        "phash": null,
+        "processed_at": "2026-12-28T19:38:57.711206+00:00"
+      }
+    ],
+    "created_at": "2026-12-28T19:38:57.711206+00:00",
+    "updated_at": "2026-12-28T19:38:57.711206+00:00"
+  },
+  {
+    "id": "0dde0f0b-1a38-43ff-bcbb-45779721885f",
+    "title": "TMCCC Race #13 Xtreme Raceway Park",
+    "event_type": "points_race",
+    "track": {
+      "id": "xtreme-tx",
+      "name": "Xtreme Raceway Park",
+      "city": "Ferris",
+      "state": "TX"
+    },
+    "dates": {
+      "start": "2027-11-07"
+    },
+    "times": {
+      "gates_open": "09:00",
+      "registration_opens": null,
+      "race_start": null
+    },
+    "contact": {
+      "phone": "972-544-3724",
+      "website": "https://www.xtremeracewaypark.com"
+    },
+    "series": "TMCCC",
+    "classes": [
+      "Stock Muscle",
+      "Street Muscle",
+      "King Muscle",
+      "EV Muscle",
+      "Competition Muscle",
+      "Modified Muscle",
+      "Electronics",
+      "Pro Muscle",
+      "Super Pro Muscle",
+      "CA$H Bracket"
+    ],
+    "notes": "Big Dog Race to follow regular race. Operating hours 9am - 6pm.\nhttps://www.xtremeracewaypark.com",
+    "confidence": 0.85,
+    "flyers": [
+      {
+        "file": "https://tmccc.org/events",
+        "phash": null,
+        "processed_at": "2026-12-28T19:39:00.580444+00:00"
+      }
+    ],
+    "created_at": "2026-12-28T19:39:00.580444+00:00",
+    "updated_at": "2026-12-28T19:39:00.580444+00:00"
   }
 ]
