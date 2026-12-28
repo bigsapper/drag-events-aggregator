@@ -2463,5 +2463,359 @@
     ],
     "created_at": "2026-12-28T16:06:32.693301+00:00",
     "updated_at": "2026-12-28T16:09:15.968464+00:00"
+  },
+  {
+    "id": "8b5bc1e5-b404-4a03-b427-aed031ff58e6",
+    "title": "XRP Bracket Series - Points Race",
+    "event_type": "bracket",
+    "series": "XRP Bracket Series",
+    "track": {
+      "id": "xtreme-tx",
+      "name": "Xtreme Raceway Park",
+      "city": "Ferris",
+      "state": "TX"
+    },
+    "dates": {
+      "start": "2027-04-09",
+      "end": "2027-04-10"
+    },
+    "times": {
+      "gates_open": null,
+      "registration_opens": null,
+      "race_start": null
+    },
+    "classes": [],
+    "fees": {
+      "entry": null,
+      "spectator": null
+    },
+    "contact": {
+      "phone": "972-544-3724",
+      "email": null,
+      "website": "https://www.xtremeracewaypark.com"
+    },
+    "confidence": 0.95,
+    "unclear_fields": [],
+    "notes": "Save-the-date flyer. 2027 season points race.",
+    "flyers": [
+      {
+        "file": "2027-xrp-bracket-series.jpg",
+        "phash": "e69811643adb5ab6",
+        "processed_at": "2026-12-28T19:22:27.549564+00:00"
+      }
+    ],
+    "created_at": "2026-12-28T19:22:27.549564+00:00",
+    "updated_at": "2026-12-28T19:22:27.549564+00:00"
+  },
+  {
+    "id": "e410b5c5-35c0-4142-95a4-990a07db519a",
+    "title": "Pennington Bros. SuperBuck$ Showdown",
+    "event_type": "bracket",
+    "series": "Pennington Bros. SuperBuck$ Showdown",
+    "track": {
+      "id": "xtreme-tx",
+      "name": "Xtreme Raceway Park",
+      "city": "Ferris",
+      "state": "TX"
+    },
+    "dates": {
+      "start": "2027-04-22",
+      "end": "2027-04-24"
+    },
+    "times": {
+      "gates_open": null,
+      "registration_opens": null,
+      "race_start": null
+    },
+    "classes": [],
+    "fees": {
+      "entry": null,
+      "spectator": null
+    },
+    "contact": {
+      "phone": "972-544-3724",
+      "email": null,
+      "website": "https://www.xtremeracewaypark.com"
+    },
+    "confidence": 0.95,
+    "unclear_fields": [],
+    "notes": "Save-the-date flyer. Event 1 of 2 in 2027. The XRP Bracket Series schedule lists April 23-24 as a non-points race.",
+    "flyers": [
+      {
+        "file": "2027-pennington-bros.jpg",
+        "phash": "d5ff40817722233b",
+        "processed_at": "2026-12-28T19:22:27.549564+00:00"
+      },
+      {
+        "file": "2027-xrp-bracket-series.jpg",
+        "phash": "e69811643adb5ab6",
+        "processed_at": "2026-12-28T19:22:27.549564+00:00"
+      }
+    ],
+    "created_at": "2026-12-28T19:22:27.549564+00:00",
+    "updated_at": "2026-12-28T19:22:27.549564+00:00"
+  },
+  {
+    "id": "fbebc4e5-3961-45f4-8046-48947656da23",
+    "title": "XRP Bracket Series - Points Race",
+    "event_type": "bracket",
+    "series": "XRP Bracket Series",
+    "track": {
+      "id": "xtreme-tx",
+      "name": "Xtreme Raceway Park",
+      "city": "Ferris",
+      "state": "TX"
+    },
+    "dates": {
+      "start": "2027-05-21",
+      "end": "2027-05-22"
+    },
+    "times": {
+      "gates_open": null,
+      "registration_opens": null,
+      "race_start": null
+    },
+    "classes": [],
+    "fees": {
+      "entry": null,
+      "spectator": null
+    },
+    "contact": {
+      "phone": "972-544-3724",
+      "email": null,
+      "website": "https://www.xtremeracewaypark.com"
+    },
+    "confidence": 0.95,
+    "unclear_fields": [],
+    "notes": "Save-the-date flyer. 2027 season points race.",
+    "flyers": [
+      {
+        "file": "2027-xrp-bracket-series.jpg",
+        "phash": "e69811643adb5ab6",
+        "processed_at": "2026-12-28T19:22:27.549564+00:00"
+      }
+    ],
+    "created_at": "2026-12-28T19:22:27.549564+00:00",
+    "updated_at": "2026-12-28T19:22:27.549564+00:00"
+  },
+  {
+    "id": "d7ddea11-9c73-4404-80bd-d486a72d1086",
+    "title": "XRP Bracket Series - Points Race",
+    "event_type": "bracket",
+    "series": "XRP Bracket Series",
+    "track": {
+      "id": "xtreme-tx",
+      "name": "Xtreme Raceway Park",
+      "city": "Ferris",
+      "state": "TX"
+    },
+    "dates": {
+      "start": "2027-06-25",
+      "end": "2027-06-26"
+    },
+    "times": {
+      "gates_open": null,
+      "registration_opens": null,
+      "race_start": null
+    },
+    "classes": [],
+    "fees": {
+      "entry": null,
+      "spectator": null
+    },
+    "contact": {
+      "phone": "972-544-3724",
+      "email": null,
+      "website": "https://www.xtremeracewaypark.com"
+    },
+    "confidence": 0.95,
+    "unclear_fields": [],
+    "notes": "Save-the-date flyer. 2027 season points race.",
+    "flyers": [
+      {
+        "file": "2027-xrp-bracket-series.jpg",
+        "phash": "e69811643adb5ab6",
+        "processed_at": "2026-12-28T19:22:27.549564+00:00"
+      }
+    ],
+    "created_at": "2026-12-28T19:22:27.549564+00:00",
+    "updated_at": "2026-12-28T19:22:27.549564+00:00"
+  },
+  {
+    "id": "30d50020-d03a-4dfc-be3d-e1be542359eb",
+    "title": "XRP Bracket Series - Points Race",
+    "event_type": "bracket",
+    "series": "XRP Bracket Series",
+    "track": {
+      "id": "xtreme-tx",
+      "name": "Xtreme Raceway Park",
+      "city": "Ferris",
+      "state": "TX"
+    },
+    "dates": {
+      "start": "2027-07-23",
+      "end": "2027-07-24"
+    },
+    "times": {
+      "gates_open": null,
+      "registration_opens": null,
+      "race_start": null
+    },
+    "classes": [],
+    "fees": {
+      "entry": null,
+      "spectator": null
+    },
+    "contact": {
+      "phone": "972-544-3724",
+      "email": null,
+      "website": "https://www.xtremeracewaypark.com"
+    },
+    "confidence": 0.95,
+    "unclear_fields": [],
+    "notes": "Save-the-date flyer. 2027 season points race.",
+    "flyers": [
+      {
+        "file": "2027-xrp-bracket-series.jpg",
+        "phash": "e69811643adb5ab6",
+        "processed_at": "2026-12-28T19:22:27.549564+00:00"
+      }
+    ],
+    "created_at": "2026-12-28T19:22:27.549564+00:00",
+    "updated_at": "2026-12-28T19:22:27.549564+00:00"
+  },
+  {
+    "id": "ab45c8b2-5206-4fda-ae08-539ec3709102",
+    "title": "XRP Bracket Series - Last Points Race",
+    "event_type": "bracket",
+    "series": "XRP Bracket Series",
+    "track": {
+      "id": "xtreme-tx",
+      "name": "Xtreme Raceway Park",
+      "city": "Ferris",
+      "state": "TX"
+    },
+    "dates": {
+      "start": "2027-08-27",
+      "end": "2027-08-28"
+    },
+    "times": {
+      "gates_open": null,
+      "registration_opens": null,
+      "race_start": null
+    },
+    "classes": [],
+    "fees": {
+      "entry": null,
+      "spectator": null
+    },
+    "contact": {
+      "phone": "972-544-3724",
+      "email": null,
+      "website": "https://www.xtremeracewaypark.com"
+    },
+    "confidence": 0.95,
+    "unclear_fields": [],
+    "notes": "Save-the-date flyer. Last points race of the 2027 season.",
+    "flyers": [
+      {
+        "file": "2027-xrp-bracket-series.jpg",
+        "phash": "e69811643adb5ab6",
+        "processed_at": "2026-12-28T19:22:27.549564+00:00"
+      }
+    ],
+    "created_at": "2026-12-28T19:22:27.549564+00:00",
+    "updated_at": "2026-12-28T19:22:27.549564+00:00"
+  },
+  {
+    "id": "12bb5b09-205b-42f5-9f35-c7b165d0f03a",
+    "title": "XRP Bracket Series - ET Finals",
+    "event_type": "bracket",
+    "series": "XRP Bracket Series",
+    "track": {
+      "id": "texas-motorplex-tx",
+      "name": "Texas Motorplex",
+      "city": "Ennis",
+      "state": "TX"
+    },
+    "dates": {
+      "start": "2027-09-10",
+      "end": "2027-09-11"
+    },
+    "times": {
+      "gates_open": null,
+      "registration_opens": null,
+      "race_start": null
+    },
+    "classes": [],
+    "fees": {
+      "entry": null,
+      "spectator": null
+    },
+    "contact": {
+      "phone": "972-878-2641",
+      "email": "support@texasmotorplex.com",
+      "website": "http://www.texasmotorplex.com"
+    },
+    "confidence": 0.95,
+    "unclear_fields": [],
+    "notes": "Save-the-date flyer. ET Finals, held at the Motorplex.",
+    "flyers": [
+      {
+        "file": "2027-xrp-bracket-series.jpg",
+        "phash": "e69811643adb5ab6",
+        "processed_at": "2026-12-28T19:22:27.549564+00:00"
+      }
+    ],
+    "created_at": "2026-12-28T19:22:27.549564+00:00",
+    "updated_at": "2026-12-28T19:22:27.549564+00:00"
+  },
+  {
+    "id": "8c59dbc7-03c6-4da9-a953-48cb6ed44a42",
+    "title": "Pennington Bros. SuperBuck$ Showdown",
+    "event_type": "bracket",
+    "series": "Pennington Bros. SuperBuck$ Showdown",
+    "track": {
+      "id": "xtreme-tx",
+      "name": "Xtreme Raceway Park",
+      "city": "Ferris",
+      "state": "TX"
+    },
+    "dates": {
+      "start": "2027-10-28",
+      "end": "2027-10-30"
+    },
+    "times": {
+      "gates_open": null,
+      "registration_opens": null,
+      "race_start": null
+    },
+    "classes": [],
+    "fees": {
+      "entry": null,
+      "spectator": null
+    },
+    "contact": {
+      "phone": "972-544-3724",
+      "email": null,
+      "website": "https://www.xtremeracewaypark.com"
+    },
+    "confidence": 0.95,
+    "unclear_fields": [],
+    "notes": "Save-the-date flyer. Event 2 of 2 in 2027. The XRP Bracket Series schedule lists October 29-30 as a non-points race.",
+    "flyers": [
+      {
+        "file": "2027-pennington-bros.jpg",
+        "phash": "d5ff40817722233b",
+        "processed_at": "2026-12-28T19:22:27.549564+00:00"
+      },
+      {
+        "file": "2027-xrp-bracket-series.jpg",
+        "phash": "e69811643adb5ab6",
+        "processed_at": "2026-12-28T19:22:27.549564+00:00"
+      }
+    ],
+    "created_at": "2026-12-28T19:22:27.549564+00:00",
+    "updated_at": "2026-12-28T19:22:27.549564+00:00"
   }
 ]
